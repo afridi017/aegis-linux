@@ -1,0 +1,3 @@
+# Contributing
+
+Use the development setup in README. Open small focused changes describing evidence, unsupported platforms and security implications. Keep collectors deterministic, read-only, typed and independent of terminal rendering. Mock file/command boundaries; test missing, denied, invalid and successful observations. Never commit real snapshots. Run Ruff and pytest with coverage before submission. Document dependencies, scoring changes, limitations and API compatibility. For web changes also run `npx next typegen`, `npx tsc --noEmit` and `npm run build`. Rebuild the download with `python3 scripts/archive.py` from the full repository. Report security issues privately (SECURITY.md).

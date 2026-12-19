@@ -1,0 +1,12 @@
+# Security policy
+
+Report suspected vulnerabilities privately to the repository owner using GitHub private vulnerability reporting when available. Otherwise request a private channel without disclosing details. Include version, affected module, platform, expected behavior and sanitized reproduction steps. Do not attach real credentials, logs, machine reports or identifying screenshots. No response-time guarantee is implied.
+
+## Trust boundaries
+
+* Run unprivileged, on authorized local systems only. Use trusted distribution binaries, configuration, Python environment, package metadata, project directory and plugin packages. Protect configuration and parent directories from other writers. Plugins are opt-in but execute in process. Do not import arbitrary downloaded configurations.
+* Built-ins perform inspections, not remediation. `tools.COMMANDS` fixes arguments, uses system search directories, a minimal environment, no shell or stdin, discarded stderr, 3-second deadlines and 256 KiB accepted stdout. Unavailable output is not passed off as evidence. System utilities may create their own incidental logs. No update installation or repository refresh is requested.
+* Shadow files are stat-only. No attempt is made to retrieve credentials. Account metadata comes from standard shadow-enabled local passwd/group layouts; password fields are ignored. Procfs and selected text reads are capped. No recursive search. File metadata can change during inspection. Symlink checks are not a filesystem sandbox.
+* CLI records, reports and browser storage are not encrypted or tamper-evident. Reports may include names, versions, permissions and other sensitive inventory. The CLI uses a restrictive umask; use private trusted locations, avoid shared output paths and review before sharing. There is no automatic deletion of CLI history.
+* The optional dashboard exposes limited local posture and OS metadata to whoever can reach it. The request header is **not authentication**. Bind only to loopback in a trusted environment, never expose it directly to the Internet, and use a dedicated origin. Browser downloads are subject to normal browser file permissions. Do not use on a shared workstation without protecting browser data.
+* Do not equate a score with security, compliance or absence of compromise. Verify findings locally before making any manual change. Maintain tested backup and recovery access.

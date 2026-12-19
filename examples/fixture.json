@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0",
+  "timestamp": "2026-12-19T02:14:13+00:00",
+  "profile": "fixture",
+  "score": 93,
+  "modules": [
+    {
+      "name": "ssh",
+      "facts": {
+        "passwordauthentication": "yes",
+        "source": "SYNTHETIC TEST FIXTURE \u2014 not live data"
+      },
+      "unknown": [
+        "permitrootlogin: implicit or unavailable",
+        "pubkeyauthentication: implicit or unavailable",
+        "permitemptypasswords: implicit or unavailable",
+        "protocol: implicit or unavailable"
+      ],
+      "findings": [
+        {
+          "id": "ssh.passwordauthentication",
+          "title": "Review passwordauthentication",
+          "severity": "medium",
+          "component": "ssh",
+          "evidence": "passwordauthentication yes",
+          "risk": "Passwords can be guessed or reused.",
+          "action": "Test key access and recovery before restricting passwords.",
+          "verify": "Inspect effective sshd policy including Match and Include before changes.",
+          "description": "Review passwordauthentication: passwordauthentication yes",
+          "confidence": "medium",
+          "admin": true,
+          "timestamp": "2026-12-19T02:14:13+00:00"
+        }
+      ],
+      "checked": 1
+    }
+  ]
+}

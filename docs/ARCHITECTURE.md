@@ -1,0 +1,11 @@
+# Architecture and data contract
+
+`cli.main` is the process boundary: sets private creation permissions, validates TOML and translates known failures into exit codes. Each collector accepts `Config` and returns a `Result`. Registry keys are module names. Engine execution is synchronous and scoped; it catches OS and parsing failures per module and never retries with higher privileges. Logging uses event/type fields rather than command output. One failed module must not erase another module's evidence.
+
+`checked` counts evaluated predicates, not the number of files. `unknown` explains coverage gaps. Facts contain selected inventory only. `Result.check` creates at most one finding per component/key and stamps it in UTC. IDs should survive changes to evidence values. See README for exact deductions. Inventory alone is not scored. HTML and JSON use the same versioned snapshot. SQLite stores ID, timestamp, profile, nullable score and payload in a transaction. Comparisons report IDs not seen again rather than asserting a fix, especially when coverage has changed. Snapshots do not have a stable machine ID; never combine unrelated machines.
+
+Web mode executes a fixed Python module with fixed profiles and known module identifiers. Local facts are dropped except for an allowlist of system counters and OS metadata. Individual details require the CLI. The optional web dashboard keeps up to 40 snapshots in localStorage, including auto-audits, and polls counters when visible. It does not run user TOML, extensions or SQLite workflows. HTML downloads use escaped text. The dedicated Python archive is built from a file allowlist using `python3 scripts/archive.py` in the full repository.
+
+## Configuration
+
+Use `~/.config/aegis/config.toml` or `aegis --config /absolute/path.toml audit custom`. CLI options precede the subcommand. `modules` limits all profiles; `paths` adds explicit metadata targets expected to be root-owned. `exclude` omits permission targets and the SSH config if matched, not account or procfs data. Lists must be unique, up to 128 entries. Use absolute or `~/` paths without parent traversal. `level` is DEBUG, INFO, WARNING or ERROR; monitor `interval` is 1–60 seconds. The fixed deep scope adds six paths. No configuration is fetched remotely.

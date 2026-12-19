@@ -1,0 +1,9 @@
+# Example trusted scope. Omit modules for all eight built-ins.
+modules = ["ssh", "firewall", "permissions", "kernel", "users"]
+paths = ["/etc/hosts"]
+exclude = ["/etc/cron.d"]
+plugins = []
+interval = 2
+level = "WARNING"
+database = "~/.local/share/aegis/history.db"
+output = "~/.local/share/aegis/reports"
